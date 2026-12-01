@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'liste_tps/test_bonjour.dart';
 import 'liste_tps/compteur.dart';
 import 'liste_tps/variables_chaines/variables_chaines.dart';
+import 'liste_tps/boucles/boucles.dart';
 
 // Page "Les TPs" : affiche la liste des TPs
 class LesTPs extends StatelessWidget {
@@ -35,6 +36,7 @@ class LesTPs extends StatelessWidget {
           _tp(context, 'TP 1 : Test Bonjour', TestBonjour()),
           _tp(context, 'TP 2 : Compteur', Compteur()),
           _tp(context, 'TP 3 : Variables et chaînes', VariablesChaines()),
+          _tp(context, 'TP 4 : Boucles et conditions', Boucles()),
           // Les prochains TPs s'ajoutent ici
         ],
       ),

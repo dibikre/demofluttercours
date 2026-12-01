@@ -31,7 +31,7 @@ void avecSaisie() {
 
 void main() {
   while (true) {
-    print('\n=== Chaînes de caractères ===');
+    print('\n=== CHAINES DE CARACTERES ===');
     print('1. Exécuter l\'exemple');
     print('2. Tester avec mon texte');
     print('0. Quitter');
