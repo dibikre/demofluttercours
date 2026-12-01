@@ -1,0 +1,11 @@
+routes: {
+    "/home": (context) => MaPageAccueil();
+    "/home1": (context) => MaPage2();
+    "/home2": (context) => MaPage3();
+    "/home3": (context) => MaPage4();
+}
+
+Initialoute: "/home"
+
+
+Navigator.pop(context)
