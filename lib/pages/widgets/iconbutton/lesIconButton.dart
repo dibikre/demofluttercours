@@ -39,11 +39,6 @@ class LesIconButton extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Liste de quelques icones:\n',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           TypesIconButton(),
           BasculeIconButton(),
           StyleIconButton(),

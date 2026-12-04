@@ -37,7 +37,6 @@ class StyleExtended extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Style du extended',
-      description: 'Espacement, marges, texte, forme et couleurs.',
       child: Wrap(
         spacing: 24,
         runSpacing: 16,

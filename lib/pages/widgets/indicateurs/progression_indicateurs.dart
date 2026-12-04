@@ -16,9 +16,6 @@ class _ProgressionIndicateursState extends State<ProgressionIndicateurs> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Indicateurs de progression',
-      description:
-          'Avec value (0.0 à 1.0), la barre est déterminée. '
-          'Avec value: null, l\'animation tourne en continu.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -39,8 +39,6 @@ class _DateTimePickersState extends State<DateTimePickers> {
 
     return SectionCard(
       titre: 'Date & Time Pickers',
-      description:
-          'Sélecteurs modaux Material pour choisir une date ou une heure.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

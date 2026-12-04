@@ -11,8 +11,6 @@ class ContainerCenterLayouts extends StatelessWidget {
       children: [
         SectionCard(
           titre: 'Container',
-          description:
-              'Boîte rectangulaire décorée via BoxDecoration (arrière-plan, bordure, ombre).',
           child: Center(
             child: Container(
               width: 220,
@@ -39,7 +37,6 @@ class ContainerCenterLayouts extends StatelessWidget {
         ),
         SectionCard(
           titre: 'Center',
-          description: 'Centre son widget enfant horizontalement et verticalement.',
           child: Container(
             height: 90,
             width: double.infinity,

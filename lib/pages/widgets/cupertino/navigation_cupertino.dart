@@ -35,9 +35,6 @@ class NavigationCupertino extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Navigation & Scaffolds Cupertino',
-      description:
-          'CupertinoTabScaffold, CupertinoTabBar, CupertinoTabView, CupertinoNavigationBar '
-          'et transitions de page iOS.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

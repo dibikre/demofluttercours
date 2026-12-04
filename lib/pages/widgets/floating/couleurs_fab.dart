@@ -25,7 +25,6 @@ class CouleursFab extends StatelessWidget {
 
     return SectionCard(
       titre: 'Couleurs',
-      description: 'foregroundColor (icône) et backgroundColor (fond).',
       child: Wrap(
         spacing: 24,
         runSpacing: 16,

@@ -16,7 +16,6 @@ class _ListTileCardsState extends State<ListTileCards> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'ListTile',
-      description: 'Composant standard d\'une ligne : leading, title, subtitle et trailing.',
       child: Column(
         children: [
           ListTile(

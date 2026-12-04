@@ -33,22 +33,18 @@ class VariablesChaines extends StatelessWidget {
           children: [
             OngletExecuter(
               titre: 'Chaînes de caractères',
-              description: 'Concaténation et interpolation (\$variable, \${expression}).',
               fichier: '$_dossier/chaines.dart',
             ),
             OngletExecuter(
               titre: 'Nombres',
-              description: 'Types num, int, double et opérateurs arithmétiques.',
               fichier: '$_dossier/nombres.dart',
             ),
             OngletExecuter(
               titre: 'Booléens',
-              description: 'bool, comparaisons, opérateurs logiques, is, ternaire, if/else.',
               fichier: '$_dossier/booleens.dart',
             ),
             OngletExecuter(
               titre: 'Listes et Maps',
-              description: 'List, Map, boucles for et for in.',
               fichier: '$_dossier/collections.dart',
             ),
           ],

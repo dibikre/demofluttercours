@@ -19,12 +19,6 @@ class LesListViews extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'ListView affiche une liste défilante de widgets enfants '
-            '(textes, icônes, ListTile ou Card).',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           VariantesListView(),
         ],
       ),

@@ -18,7 +18,6 @@ class _RadioPickersState extends State<RadioPickers> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Radio & RadioListTile',
-      description: 'Boutons radio pour choisir une seule option parmi plusieurs.',
       child: RadioGroup<String>(
         groupValue: _niveau,
         onChanged: (valeur) {

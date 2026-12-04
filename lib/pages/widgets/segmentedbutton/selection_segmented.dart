@@ -21,7 +21,6 @@ class _SelectionSimpleSegmentedState extends State<SelectionSimpleSegmented> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Sélection unique',
-      description: 'Par défaut, un seul segment peut être actif à la fois.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -76,9 +75,6 @@ class _SelectionMultipleSegmentedState
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Sélection multiple',
-      description:
-          'Avec multiSelectionEnabled: true, l\'utilisateur peut combiner '
-          'plusieurs choix (et même tout désélectionner).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

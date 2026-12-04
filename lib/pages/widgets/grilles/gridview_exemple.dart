@@ -11,8 +11,6 @@ class GridViewExemple extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'GridView.count',
-      description:
-          'Grille à 2 colonnes avec espacement horizontal et vertical (crossAxisCount: 2).',
       child: GridView.count(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),

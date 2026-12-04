@@ -18,18 +18,15 @@ class PersonnalisationBoutons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Personnalisation (ButtonStyle)',
-              style: TextStyle(fontSize: 22, color: Colors.green),
-            ),
-            SizedBox(height: 12),
-            Wrap(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Personnalisation (ButtonStyle)',
+          style: TextStyle(fontSize: 22, color: Colors.green),
+        ),
+        SizedBox(height: 12),
+        Wrap(
               spacing: 20,
               runSpacing: 16,
               children: [
@@ -120,9 +117,7 @@ class PersonnalisationBoutons extends StatelessWidget {
                 ),
               ],
             ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }

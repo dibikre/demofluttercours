@@ -24,12 +24,6 @@ class LesEspacements extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Padding gère les marges intérieures, Align positionne un enfant dans son parent '
-            'et Expanded répartit l\'espace disponible dans Row ou Column.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           PaddingAlign(),
           ExpandedLayout(),
         ],

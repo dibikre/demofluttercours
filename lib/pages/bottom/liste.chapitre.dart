@@ -25,7 +25,7 @@ class _ListeChapitreState extends State<ListeChapitre> {
   // Les chapitres 1 à 5 sont cochés par défaut
   late final List<bool> _coches = List.generate(
     _chapitres.length,
-    (index) => index < 5,
+    (index) => index < 6,
   );
 
   @override

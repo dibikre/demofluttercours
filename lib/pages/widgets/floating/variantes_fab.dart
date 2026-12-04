@@ -10,7 +10,6 @@ class VariantesFab extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Les 4 variantes',
-      description: 'En pratique, un seul FAB par écran, pour l\'action principale.',
       child: Wrap(
         spacing: 24,
         runSpacing: 16,

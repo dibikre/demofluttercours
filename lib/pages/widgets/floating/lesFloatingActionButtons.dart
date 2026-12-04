@@ -47,13 +47,6 @@ class _LesFloatingActionButtonsState extends State<LesFloatingActionButtons> {
         // Marge en bas pour que le FAB ne cache pas le dernier élément
         padding: EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
-          Text(
-            'Un FAB est un bouton rond flottant au-dessus du contenu, '
-            'pour l\'action principale de l\'écran. '
-            'Celui en bas à droite change de couleur et de forme à chaque appui.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           VariantesFab(),
           CouleursFab(),
           EffetsFab(),

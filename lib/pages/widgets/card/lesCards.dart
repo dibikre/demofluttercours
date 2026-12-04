@@ -21,12 +21,6 @@ class LesCards extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Card regroupe des informations liées dans un bloc visuel, '
-            'souvent associé à ListTile pour structurer une ligne.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           VariantesCards(),
           ListTileCards(),
         ],

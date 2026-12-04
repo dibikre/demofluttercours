@@ -24,11 +24,6 @@ class LesEtats extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Chaque widget Flutter hérite soit de StatelessWidget, soit de StatefulWidget.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           CarteStateless(message: 'Contenu fixe (StatelessWidget)'),
           CarteStateful(),
         ],

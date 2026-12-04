@@ -18,8 +18,6 @@ class _CheckboxControlesState extends State<CheckboxControles> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Checkbox',
-      description:
-          'Case à cocher classique ou à trois états (tristate: true, null ou false).',
       child: Column(
         children: [
           Wrap(

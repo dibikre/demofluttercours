@@ -21,12 +21,6 @@ class LesTextField extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'TextField permet la saisie de texte avec de nombreuses options de '
-            'décoration (InputDecoration), masquage et validation.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           BorduresTextField(),
           SaisieTextField(),
         ],

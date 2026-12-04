@@ -23,8 +23,6 @@ class _BottomNavNavigationState extends State<BottomNavNavigation> {
     final actuel = _onglets[_index];
     return SectionCard(
       titre: 'Scaffold, AppBar & BottomNavigationBar',
-      description:
-          'Structure d\'écran Material avec barre supérieure et navigation basse (Home, Business, School).',
       child: SizedBox(
         height: 240,
         child: ClipRRect(

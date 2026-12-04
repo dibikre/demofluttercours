@@ -18,7 +18,6 @@ class _SwitchControlesState extends State<SwitchControles> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Switch',
-      description: 'Interrupteur binaire (activé / désactivé).',
       child: Column(
         children: [
           Wrap(

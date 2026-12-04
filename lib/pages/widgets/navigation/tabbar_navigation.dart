@@ -9,8 +9,6 @@ class TabBarNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'TabBar & TabBarView',
-      description:
-          'Onglets synchronisés avec leur contenu via DefaultTabController.',
       child: SizedBox(
         height: 210,
         child: ClipRRect(

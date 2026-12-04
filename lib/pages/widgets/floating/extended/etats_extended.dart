@@ -9,7 +9,6 @@ class EtatsExtended extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'États et effets',
-      description: 'Appuyez, maintenez ou survolez (souris) les boutons.',
       child: Wrap(
         spacing: 24,
         runSpacing: 16,

@@ -11,7 +11,6 @@ class VariantesListView extends StatelessWidget {
       children: [
         SectionCard(
           titre: 'ListView : simple avec texte',
-          description: 'Liste de fruits (ListTile avec title uniquement).',
           child: ListView(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
@@ -25,7 +24,6 @@ class VariantesListView extends StatelessWidget {
         ),
         SectionCard(
           titre: 'ListView : simple avec icônes',
-          description: 'Moyens de transport avec icônes centrées.',
           child: ListView(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
@@ -39,7 +37,6 @@ class VariantesListView extends StatelessWidget {
         ),
         SectionCard(
           titre: 'ListView : ListTile (leading + title + trailing)',
-          description: 'Chaque ligne combine icône gauche, texte et icône droite.',
           child: ListView(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
@@ -65,7 +62,6 @@ class VariantesListView extends StatelessWidget {
         ),
         SectionCard(
           titre: 'ListView : Card + ListTile',
-          description: 'Chaque élément est encapsulé dans une Card avec subtitle.',
           child: ListView(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),

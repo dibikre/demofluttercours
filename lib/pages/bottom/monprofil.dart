@@ -34,30 +34,22 @@ class MonProfil extends StatelessWidget {
       );
   }
 
-  // Badge pill affiché sous le nom
-  Widget _badge(IconData icone, String texte, Color couleur, Color fond) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: fond,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: couleur.withAlpha(60)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icone, size: 16, color: couleur),
-          const SizedBox(width: 6),
-          Text(
-            texte,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: couleur,
-            ),
+  // Badge affiché sous le nom sans fond coloré
+  Widget _badge(IconData icone, String texte, Color couleur) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icone, size: 16, color: couleur),
+        const SizedBox(width: 6),
+        Text(
+          texte,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: couleur,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -116,15 +108,7 @@ class MonProfil extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: accent.withAlpha(28),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icone, color: accent, size: 22),
-            ),
+            Icon(icone, color: accent, size: 24),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -237,13 +221,16 @@ class MonProfil extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(6),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade600,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2.5),
-                          ),
-                          child: const Icon(
-                            Icons.school_rounded,
                             color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.green.shade600,
+                              width: 2,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.school_rounded,
+                            color: Colors.green.shade700,
                             size: 16,
                           ),
                         ),
@@ -276,20 +263,18 @@ class MonProfil extends StatelessWidget {
                       const SizedBox(height: 10),
                       Wrap(
                         alignment: WrapAlignment.center,
-                        spacing: 8,
+                        spacing: 16,
                         runSpacing: 8,
                         children: [
                           _badge(
                             Icons.auto_stories_rounded,
                             filiere,
                             Colors.green.shade800,
-                            Colors.green.shade50,
                           ),
                           _badge(
                             Icons.groups_rounded,
                             classe,
                             Colors.amber.shade900,
-                            Colors.amber.shade50,
                           ),
                         ],
                       ),
@@ -307,7 +292,7 @@ class MonProfil extends StatelessWidget {
                             ),
                             Divider(
                               height: 1,
-                              indent: 74,
+                              indent: 54,
                               endIndent: 16,
                               color: Colors.grey.shade200,
                             ),

@@ -21,12 +21,6 @@ class LesCupertino extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Les widgets Cupertino reproduisent l\'interface et les interactions '
-            'natives iOS (boutons, pickers, dialogues, barres et navigation).',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           ControlesCupertino(),
           PickersDialogsCupertino(),
           NavigationCupertino(),

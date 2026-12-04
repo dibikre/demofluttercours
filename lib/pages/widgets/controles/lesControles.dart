@@ -21,12 +21,6 @@ class LesControles extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Switch et Checkbox permettent à l\'utilisateur d\'activer une option '
-            'ou de cocher un ou plusieurs éléments.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           SwitchControles(),
           CheckboxControles(),
         ],

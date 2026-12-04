@@ -9,8 +9,6 @@ class ExpandedLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Expanded (dans Row & Column)',
-      description:
-          'Permet aux enfants de Row et Column d\'occuper tout l\'espace disponible.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

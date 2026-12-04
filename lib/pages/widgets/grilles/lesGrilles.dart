@@ -20,12 +20,6 @@ class LesGrilles extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'GridView dispose des éléments en grille scrollable ; Table aligne des cellules '
-            'en lignes (TableRow) et colonnes.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           GridViewExemple(),
           TableExemple(),
         ],

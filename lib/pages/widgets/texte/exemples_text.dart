@@ -11,8 +11,6 @@ class ExemplesText extends StatelessWidget {
       children: [
         SectionCard(
           titre: 'TextStyle, alignement et direction',
-          description:
-              'Propriétés style, maxLines, textAlign et textDirection (LTR / RTL).',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -44,8 +42,6 @@ class ExemplesText extends StatelessWidget {
         ),
         SectionCard(
           titre: 'Overflow et Text.rich',
-          description:
-              'Gestion des textes longs (ellipsis) et styles multiples dans un même bloc.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -16,7 +16,6 @@ class _EffetsFabState extends State<EffetsFab> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Effets possibles',
-      description: 'Appuyez, maintenez ou survolez les boutons pour voir les effets.',
       child: Wrap(
         spacing: 24,
         runSpacing: 16,

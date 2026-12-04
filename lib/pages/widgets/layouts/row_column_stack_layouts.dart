@@ -34,7 +34,6 @@ class _RowColumnStackLayoutsState extends State<RowColumnStackLayouts> {
       children: [
         SectionCard(
           titre: 'Row',
-          description: 'Dispose les widgets enfants horizontalement.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -58,44 +57,32 @@ class _RowColumnStackLayoutsState extends State<RowColumnStackLayouts> {
                     setState(() => _alignement = sel.first),
               ),
               SizedBox(height: 12),
-              Container(
-                padding: EdgeInsets.all(8),
-                color: Colors.grey[200],
-                child: Row(
-                  mainAxisAlignment: _alignement,
-                  children: [
-                    _boite('1', Colors.blue),
-                    _boite('2', Colors.green),
-                    _boite('3', Colors.orange),
-                  ],
-                ),
+              Row(
+                mainAxisAlignment: _alignement,
+                children: [
+                  _boite('1', Colors.blue),
+                  _boite('2', Colors.green),
+                  _boite('3', Colors.orange),
+                ],
               ),
             ],
           ),
         ),
         SectionCard(
           titre: 'Column',
-          description: 'Dispose les widgets enfants verticalement.',
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(8),
-            color: Colors.grey[200],
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                _boite('A', Colors.purple),
-                SizedBox(height: 8),
-                _boite('B', Colors.teal),
-                SizedBox(height: 8),
-                _boite('C', Colors.deepOrange),
-              ],
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              _boite('A', Colors.purple),
+              SizedBox(height: 8),
+              _boite('B', Colors.teal),
+              SizedBox(height: 8),
+              _boite('C', Colors.deepOrange),
+            ],
           ),
         ),
         SectionCard(
           titre: 'Stack',
-          description:
-              'Superpose les widgets enfants l\'un au-dessus de l\'autre (cours p. 124).',
           child: Column(
             children: [
               SizedBox(

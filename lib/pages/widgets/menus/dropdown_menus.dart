@@ -17,7 +17,6 @@ class _DropdownMenusState extends State<DropdownMenus> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'DropdownButton',
-      description: 'Menu déroulant pour choisir une valeur dans une liste.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -1,35 +1,26 @@
 import 'package:flutter/material.dart';
 
-// Carte avec titre (et description) regroupant des exemples d'un widget
+// Titre regroupant des exemples d'un widget sans conteneur ni description
 class SectionCard extends StatelessWidget {
   final String titre;
-  final String? description;
   final Widget child;
 
   const SectionCard({
     super.key,
     required this.titre,
-    this.description,
     required this.child,
   });
 
   @override
   Widget build(BuildContext context) {
-    final texte = description;
-    return Card(
-      margin: EdgeInsets.only(bottom: 16),
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(titre, style: TextStyle(fontSize: 22, color: Colors.green)),
-            if (texte != null) ...[SizedBox(height: 6), Text(texte)],
-            SizedBox(height: 12),
-            child,
-          ],
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(titre, style: TextStyle(fontSize: 22, color: Colors.green)),
+        SizedBox(height: 12),
+        child,
+        SizedBox(height: 24),
+      ],
     );
   }
 }

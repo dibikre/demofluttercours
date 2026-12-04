@@ -19,8 +19,6 @@ class _PaddingAlignState extends State<PaddingAlign> {
       children: [
         SectionCard(
           titre: 'Padding (EdgeInsets)',
-          description:
-              'Ajoute une marge intérieure autour d\'un enfant (Text ou Column).',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -72,8 +70,6 @@ class _PaddingAlignState extends State<PaddingAlign> {
         ),
         SectionCard(
           titre: 'Align (FractionalOffset)',
-          description:
-              'Positionne son widget enfant selon une fraction (x, y) entre 0.0 et 1.0.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

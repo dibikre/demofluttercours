@@ -20,12 +20,6 @@ class LesPickers extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Radio permet une sélection unique dans une liste ; les Date & Time Pickers '
-            'ouvrent un sélecteur de date ou d\'heure.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           RadioPickers(),
           DateTimePickers(),
         ],

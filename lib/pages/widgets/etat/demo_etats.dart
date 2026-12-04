@@ -11,8 +11,6 @@ class CarteStateless extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'StatelessWidget',
-      description:
-          'Sert à créer une interface dont l\'état n\'a pas vocation à évoluer dans le temps.',
       child: ListTile(
         contentPadding: EdgeInsets.zero,
         leading: Icon(Icons.lock_outline, color: Colors.green, size: 32),
@@ -38,9 +36,6 @@ class _CarteStatefulState extends State<CarteStateful> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'StatefulWidget',
-      description:
-          'A vocation à voir son état évoluer dans le temps grâce à setState(). '
-          'Un StatelessWidget peut contenir un StatefulWidget.',
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

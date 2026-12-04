@@ -49,11 +49,6 @@ class _LesFabExtendedState extends State<LesFabExtended> {
           // Marge en bas pour que le FAB ne cache pas le dernier élément
           padding: EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
-            Text(
-              'Les FloatingActionButton.extended:\n',
-              style: TextStyle(fontSize: 16),
-            ),
-            SizedBox(height: 16),
             ContenuExtended(),
             StyleExtended(),
             EtatsExtended(),

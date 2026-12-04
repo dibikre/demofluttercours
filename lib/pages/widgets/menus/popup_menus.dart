@@ -18,8 +18,6 @@ class _PopupMenusState extends State<PopupMenus> {
       children: [
         SectionCard(
           titre: 'PopupMenuButton',
-          description:
-              'Affiche un menu contextuel flottant lors de l\'appui sur le bouton.',
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -41,8 +39,6 @@ class _PopupMenusState extends State<PopupMenus> {
         ),
         SectionCard(
           titre: 'OverflowBar (ex-ButtonBar)',
-          description:
-              'Aligne une rangée de boutons et passe automatiquement à la ligne si l\'espace manque.',
           child: OverflowBar(
             alignment: MainAxisAlignment.end,
             spacing: 8,

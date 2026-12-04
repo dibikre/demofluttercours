@@ -16,9 +16,6 @@ class _StyleSegmentedState extends State<StyleSegmented> {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Personnalisation',
-      description:
-          'SegmentedButton.styleFrom permet d\'adapter les couleurs, et un '
-          'ButtonSegment peut être désactivé avec enabled: false.',
       child: SegmentedButton<String>(
         showSelectedIcon: false,
         style: SegmentedButton.styleFrom(

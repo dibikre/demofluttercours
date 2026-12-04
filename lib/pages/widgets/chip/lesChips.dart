@@ -21,12 +21,6 @@ class LesChips extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Les puces (Chip) représentent un attribut, un filtre, un choix ou '
-            'une action rapide dans un format compact.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           TypesChips(),
           StyleChips(),
         ],

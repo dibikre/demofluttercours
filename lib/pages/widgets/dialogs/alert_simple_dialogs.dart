@@ -60,8 +60,6 @@ class _AlertSimpleDialogsState extends State<AlertSimpleDialogs> {
       children: [
         SectionCard(
           titre: 'AlertDialog & SimpleDialog',
-          description:
-              'Boîtes de dialogue modales pour confirmer une action ou proposer une liste de choix.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

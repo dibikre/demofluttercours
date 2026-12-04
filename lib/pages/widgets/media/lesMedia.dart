@@ -20,12 +20,6 @@ class LesMedia extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Image et Icon sont des widgets basiques indépendants de la plateforme '
-            'pour afficher des visuels et des icônes.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           ExemplesImage(),
           ExemplesIcon(),
         ],

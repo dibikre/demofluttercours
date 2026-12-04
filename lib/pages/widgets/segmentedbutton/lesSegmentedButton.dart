@@ -25,12 +25,6 @@ class LesSegmentedButton extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'SegmentedButton permet de choisir une ou plusieurs options '
-            'parmi un petit ensemble de segments regroupés.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           SelectionSimpleSegmented(),
           SelectionMultipleSegmented(),
           StyleSegmented(),

@@ -20,12 +20,6 @@ class LesMenus extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'DropdownButton, PopupMenuButton et OverflowBar (anciennement ButtonBar) '
-            'permettent de proposer des choix et des groupes d\'actions.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           DropdownMenus(),
           PopupMenus(),
         ],

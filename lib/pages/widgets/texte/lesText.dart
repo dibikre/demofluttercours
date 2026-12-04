@@ -19,12 +19,6 @@ class LesText extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Text est un widget de base indépendant de la plateforme pour afficher '
-            'du texte stylisé.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           ExemplesText(),
         ],
       ),

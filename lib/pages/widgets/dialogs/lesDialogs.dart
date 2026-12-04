@@ -19,12 +19,6 @@ class LesDialogs extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'AlertDialog et SimpleDialog affichent des fenêtres modales par-dessus '
-            'l\'écran courant via showDialog().',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           AlertSimpleDialogs(),
         ],
       ),

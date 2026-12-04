@@ -9,8 +9,6 @@ class ExemplesIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Icon & IconData',
-      description:
-          'Affiche une icône dont les caractéristiques sont définies dans IconData.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

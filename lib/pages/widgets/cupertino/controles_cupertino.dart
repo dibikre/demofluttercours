@@ -20,8 +20,6 @@ class _ControlesCupertinoState extends State<ControlesCupertino> {
       children: [
         SectionCard(
           titre: 'CupertinoButton',
-          description:
-              'Bouton style iOS (exemple du cours p. 90 avec bord arrondi orange).',
           child: Wrap(
             spacing: 16,
             runSpacing: 12,
@@ -50,8 +48,6 @@ class _ControlesCupertinoState extends State<ControlesCupertino> {
         ),
         SectionCard(
           titre: 'CupertinoTextField, Slider & ActivityIndicator',
-          description:
-              'Champ de saisie, curseur et indicateur de chargement style iOS.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

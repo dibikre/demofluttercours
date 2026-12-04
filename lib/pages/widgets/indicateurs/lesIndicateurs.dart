@@ -25,12 +25,6 @@ class LesIndicateurs extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Les curseurs (Slider) servent à ajuster une valeur, tandis que les '
-            'indicateurs affichent l\'avancement d\'une tâche.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           SliderIndicateurs(),
           ProgressionIndicateurs(),
         ],

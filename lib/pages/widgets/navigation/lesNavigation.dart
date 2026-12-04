@@ -24,12 +24,6 @@ class LesNavigation extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Scaffold, AppBar, BottomNavigationBar, TabBar et TabBarView '
-            'structurent la navigation principale d\'une application Material.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           BottomNavNavigation(),
           TabBarNavigation(),
         ],

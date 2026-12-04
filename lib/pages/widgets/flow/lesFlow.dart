@@ -19,12 +19,6 @@ class LesFlow extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Flow optimise le positionnement et l\'animation de plusieurs enfants '
-            'à l\'aide d\'un FlowDelegate et de matrices de transformation.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           FlowMenu(),
         ],
       ),

@@ -20,9 +20,6 @@ class ExemplesImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Image (constructeurs)',
-      description:
-          'Image.asset (ressources locales), Image (ImageProvider), Image.network, '
-          'Image.memory et Image.file (fichier système).',
       child: Wrap(
         spacing: 16,
         runSpacing: 16,

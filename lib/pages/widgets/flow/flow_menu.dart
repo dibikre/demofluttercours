@@ -67,8 +67,6 @@ class _FlowMenuState extends State<FlowMenu>
   Widget build(BuildContext context) {
     return SectionCard(
       titre: 'Flow & FlowDelegate',
-      description:
-          'Appuyez sur le bouton menu pour déployer ou replier les icônes via Matrix4.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

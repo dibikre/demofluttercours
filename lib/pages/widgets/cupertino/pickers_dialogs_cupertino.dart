@@ -112,8 +112,6 @@ class _PickersDialogsCupertinoState extends State<PickersDialogsCupertino> {
       children: [
         SectionCard(
           titre: 'CupertinoPicker, DatePicker & TimerPicker',
-          description:
-              'Roues de sélection iOS affichées dans une CupertinoPopupSurface.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -162,8 +160,6 @@ class _PickersDialogsCupertinoState extends State<PickersDialogsCupertino> {
         ),
         SectionCard(
           titre: 'CupertinoAlertDialog & ActionSheet',
-          description:
-              'Boîtes de dialogue iOS avec CupertinoDialogAction et feuille d\'actions.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -20,12 +20,6 @@ class LesLayouts extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          Text(
-            'Les Layout widgets organisent et mettent en forme les widgets enfants : '
-            'Container, Center, Row, Column et Stack.',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 16),
           ContainerCenterLayouts(),
           RowColumnStackLayouts(),
         ],
