@@ -1,362 +1,220 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../../composants/entete_soleil.dart';
+import '../../composants/ui_soleil_foret.dart';
+import '../../theme/soleil_foret_theme.dart';
 import '../menu.bottom.dart';
 
-class MonProfil extends StatelessWidget {
+/// Page Profil selon DESIGN.md §8 :
+/// sans soleil, photo de 112 centrée à cheval sur le bas de l'en-tête, puis sections.
+class MonProfil extends StatefulWidget {
   const MonProfil({super.key});
 
-  // À remplacer par tes vraies informations
-  final String nomComplet = 'DIBI Kre Michael';
-  final String filiere = 'SDDI4';
-  final String classe = 'SDDI4 G2';
-  final String github = 'https://github.com/dibikre/demofluttercours';
+  @override
+  State<MonProfil> createState() => _MonProfilState();
+}
 
-  // Copie le lien GitHub et affiche une confirmation visuelle
-  void _copierGithub(BuildContext context) {
-    Clipboard.setData(ClipboardData(text: github));
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: Colors.green.shade700,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+class _MonProfilState extends State<MonProfil> {
+  static const String _nomComplet = 'DIBI Kre Michael';
+  static const String _filiere = 'SDDI4';
+  static const String _classe = 'SDDI4 G2';
+  static const String _github = 'https://github.com/dibikre/demofluttercours';
+
+  bool _copie = false;
+  Timer? _minuteur;
+
+  @override
+  void dispose() {
+    _minuteur?.cancel();
+    super.dispose();
+  }
+
+  void _copierGithub() {
+    Clipboard.setData(const ClipboardData(text: _github));
+    HapticFeedback.lightImpact();
+    setState(() => _copie = true);
+    afficherMessageTemporaire(context, 'Lien GitHub copié dans le presse-papiers');
+    _minuteur?.cancel();
+    _minuteur = Timer(const Duration(milliseconds: 1500), () {
+      if (mounted) setState(() => _copie = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget avatar = Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.vert, width: 3),
+        boxShadow: AppColors.ombreDouce,
+      ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          ClipOval(
+            child: Image.asset(
+              'assets/images/photo.jpg',
+              width: 112,
+              height: 112,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                width: 112,
+                height: 112,
+                color: AppColors.vertClair,
+                child: const Icon(
+                  Icons.person_rounded,
+                  size: 56,
+                  color: AppColors.vert,
+                ),
+              ),
+            ),
           ),
-          content: const Row(
+          Positioned(
+            right: 2,
+            bottom: 2,
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.vert, width: 2),
+              ),
+              child: const Icon(
+                Icons.school_rounded,
+                color: AppColors.vert,
+                size: 16,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return PageSoleilForet(
+      titre: 'Mon profil',
+      afficherSoleil: false,
+      elementChevauchant: avatar,
+      hauteurChevauchement: 60,
+      largeurMaxContenu: 560,
+      bottomNavigationBar: const MenuBottom(currentIndex: 2),
+      navigationLaterale: const BarreNavigationLaterale(routeActive: 'profil'),
+      enfants: [
+        Text(
+          _nomComplet,
+          textAlign: TextAlign.center,
+          style: AppTypography.titrePage.copyWith(color: AppColors.foret),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '$_filiere · $_classe',
+          textAlign: TextAlign.center,
+          style: AppTypography.legende.copyWith(fontSize: 15),
+        ),
+        const SizedBox(height: AppSpacing.entreSections),
+        const Text(
+          'Informations académiques',
+          style: AppTypography.titreSection,
+        ),
+        const SizedBox(height: AppSpacing.sousTitreSection),
+        const CarteStatique(
+          padding: EdgeInsets.zero,
+          child: Column(
             children: [
-              Icon(Icons.check_circle_outline, color: Colors.white, size: 20),
-              SizedBox(width: 10),
-              Text('Lien GitHub copié dans le presse-papiers'),
+              _LigneInfoProfil(
+                icone: Icons.school_rounded,
+                titre: 'Filière',
+                valeur: _filiere,
+              ),
+              Divider(indent: 72, endIndent: 16),
+              _LigneInfoProfil(
+                icone: Icons.groups_rounded,
+                titre: 'Classe',
+                valeur: _classe,
+              ),
             ],
           ),
         ),
-      );
-  }
-
-  // Badge affiché sous le nom sans fond coloré
-  Widget _badge(IconData icone, String texte, Color couleur) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icone, size: 16, color: couleur),
-        const SizedBox(width: 6),
-        Text(
-          texte,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: couleur,
+        const SizedBox(height: AppSpacing.entreSections),
+        const Text(
+          'Projet et code source',
+          style: AppTypography.titreSection,
+        ),
+        const SizedBox(height: AppSpacing.sousTitreSection),
+        CarteInteractive(
+          onTap: _copierGithub,
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              const PastilleIcone(icone: Icons.code_rounded),
+              const SizedBox(width: AppSpacing.entreIconeEtTexte),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Dépôt GitHub', style: AppTypography.legende),
+                    const SizedBox(height: 2),
+                    Text(
+                      _github,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.titreCarte.copyWith(
+                        fontSize: 15,
+                        color: AppColors.vert,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              BadgeDoux(
+                texte: _copie ? 'Copié' : 'Copier',
+                couleurFond: AppColors.vertClair,
+                couleurTexte: AppColors.foret,
+              ),
+            ],
           ),
         ),
       ],
     );
   }
+}
 
-  // Titre de section discret au-dessus d'une carte
-  Widget _sectionTitre(String titre) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
-      child: Text(
-        titre,
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          color: Colors.grey.shade600,
-          letterSpacing: 0.4,
-        ),
-      ),
-    );
-  }
+class _LigneInfoProfil extends StatelessWidget {
+  final IconData icone;
+  final String titre;
+  final String valeur;
 
-  // Conteneur de carte blanc avec bordure douce et support du ripple Material
-  Widget _carteSection({required Widget child}) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(10),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: child,
-      ),
-    );
-  }
-
-  // Ligne d'information structurée avec icône encadrée
-  Widget _infoTile({
-    required IconData icone,
-    required String titre,
-    required String valeur,
-    required Color accent,
-    Widget? trailing,
-    VoidCallback? onTap,
-    bool isLink = false,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          children: [
-            Icon(icone, color: accent, size: 24),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titre.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.7,
-                      color: Colors.grey.shade600,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    valeur,
-                    maxLines: isLink ? 1 : 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: isLink ? 14 : 16,
-                      fontWeight: FontWeight.w600,
-                      color: isLink
-                          ? Colors.blue.shade700
-                          : Colors.grey.shade900,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (trailing != null) ...[
-              const SizedBox(width: 10),
-              trailing,
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+  const _LigneInfoProfil({
+    required this.icone,
+    required this.titre,
+    required this.valeur,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F7F9),
-      appBar: AppBar(
-        title: Text(
-          'Mon profil',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            color: Colors.green.shade800,
-          ),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        iconTheme: IconThemeData(color: Colors.green.shade800, size: 28),
-        backgroundColor: Colors.amberAccent,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Bandeau supérieur arrondi avec avatar chevauchant
-            Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.bottomCenter,
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          PastilleIcone(icone: icone),
+          const SizedBox(width: AppSpacing.entreIconeEtTexte),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 84,
-                  width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Colors.amberAccent,
-                    borderRadius: BorderRadius.vertical(
-                      bottom: Radius.circular(32),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  bottom: -58,
-                  child: Stack(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          border: Border.all(
-                            color: Colors.green.shade600,
-                            width: 3,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withAlpha(28),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
-                            ),
-                          ],
-                        ),
-                        child: CircleAvatar(
-                          radius: 56,
-                          backgroundColor: Colors.grey.shade200,
-                          backgroundImage: const AssetImage(
-                            'assets/images/photo.jpg',
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 4,
-                        bottom: 4,
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.green.shade600,
-                              width: 2,
-                            ),
-                          ),
-                          child: Icon(
-                            Icons.school_rounded,
-                            color: Colors.green.shade700,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                Text(titre, style: AppTypography.legende),
+                const SizedBox(height: 2),
+                Text(valeur, style: AppTypography.titreCarte),
               ],
             ),
-            const SizedBox(height: 70),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 500),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Nom complet + badges rapides
-                      Text(
-                        nomComplet,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 25,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.green.shade900,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 16,
-                        runSpacing: 8,
-                        children: [
-                          _badge(
-                            Icons.auto_stories_rounded,
-                            filiere,
-                            Colors.green.shade800,
-                          ),
-                          _badge(
-                            Icons.groups_rounded,
-                            classe,
-                            Colors.amber.shade900,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 26),
-                      // Section Informations académiques
-                      _sectionTitre('Informations académiques'),
-                      _carteSection(
-                        child: Column(
-                          children: [
-                            _infoTile(
-                              icone: Icons.school_rounded,
-                              titre: 'Filière',
-                              valeur: filiere,
-                              accent: Colors.green.shade700,
-                            ),
-                            Divider(
-                              height: 1,
-                              indent: 54,
-                              endIndent: 16,
-                              color: Colors.grey.shade200,
-                            ),
-                            _infoTile(
-                              icone: Icons.groups_rounded,
-                              titre: 'Classe',
-                              valeur: classe,
-                              accent: Colors.amber.shade800,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      // Section Liens
-                      _sectionTitre('Projet & Code source'),
-                      _carteSection(
-                        child: _infoTile(
-                          icone: Icons.code_rounded,
-                          titre: 'Dépôt GitHub',
-                          valeur: github,
-                          accent: Colors.blue.shade700,
-                          isLink: true,
-                          onTap: () => _copierGithub(context),
-                          trailing: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.blue.shade50,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.copy_rounded,
-                                  size: 15,
-                                  color: Colors.blue.shade700,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  'Copier',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.blue.shade700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
-      bottomNavigationBar: const MenuBottom(currentIndex: 2),
     );
   }
 }

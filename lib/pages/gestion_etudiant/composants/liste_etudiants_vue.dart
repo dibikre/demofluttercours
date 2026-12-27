@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../composants/ui_soleil_foret.dart';
+import '../../../theme/soleil_foret_theme.dart';
 import '../modeles/etudiant.modele.dart';
 
-// Composant dédié à l'affichage des étudiants renvoyés par le service
+/// Composant dédié à l'affichage des étudiants renvoyés par le service.
 class ListeEtudiantsVue extends StatelessWidget {
   final List<Etudiant> etudiants;
   final ValueChanged<Etudiant> surSelectionEtudiant;
@@ -16,75 +18,106 @@ class ListeEtudiantsVue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (etudiants.isEmpty) {
-      return Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: Center(
-          child: Text(
-            'Aucun étudiant affiché pour le moment.',
-            style: TextStyle(fontSize: 15, color: Colors.grey),
-          ),
-        ),
+      return const EtatVide(
+        icone: Icons.people_outline_rounded,
+        message: 'Aucun étudiant affiché pour le moment.',
       );
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Étudiants (${etudiants.length}) — touchez une ligne pour remplir le formulaire',
-          style: TextStyle(fontSize: 14, color: Colors.black54),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Étudiants (${etudiants.length})',
+              style: AppTypography.titreSection,
+            ),
+            const Text(
+              'Touchez une ligne pour éditer',
+              style: AppTypography.legende,
+            ),
+          ],
         ),
-        SizedBox(height: 8),
-        ListView.separated(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: etudiants.length,
-          separatorBuilder: (_, __) => SizedBox(height: 8),
-          itemBuilder: (context, index) {
-            final Etudiant etudiant = etudiants[index];
-            return Card(
-              elevation: 1,
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: Colors.amberAccent,
-                  foregroundColor: Colors.green,
-                  child: Text(
-                    etudiant.identifiant?.toString() ?? '-',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                title: Text(
-                  '${etudiant.prenom} ${etudiant.nom}',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-                ),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Naissance : ${etudiant.dateNaissance}'),
-                    if (etudiant.matiere.isNotEmpty || etudiant.enseignant.isNotEmpty)
-                      Text(
-                        '${etudiant.matiere.isNotEmpty ? etudiant.matiere : "-"} — ${etudiant.enseignant.isNotEmpty ? etudiant.enseignant : "-"}',
-                      ),
-                    if (etudiant.note != null || etudiant.statut.isNotEmpty)
-                      Text(
-                        'Note : ${etudiant.note != null ? "${etudiant.note!.toStringAsFixed(2)}/20" : "-"}  •  ${etudiant.statut.isNotEmpty ? etudiant.statut.toUpperCase() : ""}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: etudiant.estValidee
-                              ? Colors.green.shade700
-                              : Colors.red.shade700,
-                        ),
-                      ),
-                  ],
-                ),
-                isThreeLine: true,
-                trailing: Icon(Icons.touch_app, color: Colors.green, size: 20),
-                onTap: () => surSelectionEtudiant(etudiant),
-              ),
-            );
-          },
-        ),
+        const SizedBox(height: AppSpacing.sousTitreSection),
+        for (int i = 0; i < etudiants.length; i++) ...[
+          ApparitionDecalee(
+            index: i,
+            child: _carteEtudiant(etudiants[i]),
+          ),
+          if (i < etudiants.length - 1)
+            const SizedBox(height: AppSpacing.entreCartes),
+        ],
       ],
+    );
+  }
+
+  Widget _carteEtudiant(Etudiant etudiant) {
+    final bool validee = etudiant.estValidee;
+    final bool aNoteOuStatut =
+        etudiant.note != null || etudiant.statut.isNotEmpty;
+
+    return CarteInteractive(
+      onTap: () => surSelectionEtudiant(etudiant),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.vertClair,
+              borderRadius: BorderRadius.circular(AppRadii.pastille),
+            ),
+            child: Text(
+              etudiant.identifiant?.toString() ?? '-',
+              style: AppTypography.titreCarte.copyWith(color: AppColors.foret),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.entreIconeEtTexte),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${etudiant.prenom} ${etudiant.nom}',
+                  style: AppTypography.titreCarte,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  [
+                    etudiant.dateNaissance,
+                    if (etudiant.matiere.isNotEmpty) etudiant.matiere,
+                    if (etudiant.enseignant.isNotEmpty) etudiant.enseignant,
+                  ].join(' · '),
+                  style: AppTypography.legende,
+                ),
+                if (aNoteOuStatut) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    [
+                      if (etudiant.note != null)
+                        '${etudiant.note!.toStringAsFixed(2)}/20',
+                      if (etudiant.statut.isNotEmpty) etudiant.statut,
+                    ].join(' · '),
+                    style: AppTypography.legende.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: validee ? AppColors.vert : AppColors.erreur,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.texteDoux,
+            size: 24,
+          ),
+        ],
+      ),
     );
   }
 }

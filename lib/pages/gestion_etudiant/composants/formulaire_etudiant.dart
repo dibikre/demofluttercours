@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-// Formulaire de saisie de l'URL de l'API et des informations d'un étudiant
+import '../../../theme/soleil_foret_theme.dart';
+
+/// Formulaire de saisie de l'URL de l'API et des informations d'un étudiant.
+/// Respecte le modèle « Formulaire » (DESIGN.md §8) : champs empilés espacés de 16.
 class FormulaireEtudiant extends StatelessWidget {
   final TextEditingController controleurUrl;
   final TextEditingController controleurId;
@@ -58,97 +61,100 @@ class FormulaireEtudiant extends StatelessWidget {
           controller: controleurUrl,
           onChanged: surChangementUrl,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'URL du service API',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.link, color: Colors.green),
+            prefixIcon: Icon(Icons.link_rounded),
           ),
         ),
-        SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          children: [
-            ActionChip(
-              avatar: Icon(Icons.computer, size: 16, color: Colors.green),
-              label: Text('localhost'),
-              onPressed: () => _remplacerHote('localhost'),
+        const SizedBox(height: 8),
+        ActionChip(
+          avatar: const Icon(
+            Icons.computer_rounded,
+            size: 16,
+            color: AppColors.vert,
+          ),
+          label: Text(
+            'localhost',
+            style: AppTypography.legende.copyWith(
+              color: AppColors.foret,
+              fontWeight: FontWeight.w600,
             ),
-          ],
+          ),
+          backgroundColor: AppColors.vertClair,
+          side: BorderSide.none,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.pastille),
+          ),
+          onPressed: () => _remplacerHote('localhost'),
         ),
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurId,
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: 'ID étudiant (pour Afficher par ID, Modifier, Supprimer)',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.badge, color: Colors.green),
+          decoration: const InputDecoration(
+            labelText: 'ID étudiant (Afficher par ID, Modifier, Supprimer)',
+            prefixIcon: Icon(Icons.badge_rounded),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurPrenom,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'Prénom',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.person_outline, color: Colors.green),
+            prefixIcon: Icon(Icons.person_outline_rounded),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurNom,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'Nom',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.person, color: Colors.green),
+            prefixIcon: Icon(Icons.person_rounded),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurDate,
           keyboardType: TextInputType.datetime,
           decoration: InputDecoration(
             labelText: 'Date de naissance (AAAA-MM-JJ)',
             hintText: '2002-05-14',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.calendar_today, color: Colors.green),
+            prefixIcon: const Icon(Icons.calendar_today_rounded),
             suffixIcon: IconButton(
               tooltip: 'Choisir une date',
-              icon: Icon(Icons.date_range, color: Colors.green),
+              icon: const Icon(Icons.date_range_rounded),
               onPressed: () => _choisirDate(context),
             ),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurEnseignant,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'Enseignant',
             hintText: 'Pr. Alami',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.school, color: Colors.green),
+            prefixIcon: Icon(Icons.school_rounded),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurMatiere,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'Matière',
             hintText: 'Java JEE / Flutter',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.menu_book, color: Colors.green),
+            prefixIcon: Icon(Icons.menu_book_rounded),
           ),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 16),
         TextField(
           controller: controleurNote,
-          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
             labelText: 'Note (0 à 20)',
             hintText: '14.5',
-            helperText: '≥ 10 : validée  |  < 10 : échouée',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.grade, color: Colors.green),
+            helperText: '≥ 10 : validée · < 10 : échouée',
+            helperStyle: AppTypography.legende,
+            prefixIcon: const Icon(Icons.grade_rounded),
           ),
         ),
       ],

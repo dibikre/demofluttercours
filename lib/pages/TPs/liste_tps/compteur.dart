@@ -1,56 +1,99 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-// TP 2 : Compteur (exemple 2 du cours)
-// StatefulWidget : son état (le compteur) évolue avec le temps
+import '../../../composants/entete_soleil.dart';
+import '../../../composants/ui_soleil_foret.dart';
+import '../../../theme/soleil_foret_theme.dart';
+
+/// TP 2 : Compteur (exemple 2 du cours — StatefulWidget).
 class Compteur extends StatefulWidget {
-  const Compteur({super.key, this.title = 'Flutter Demo Home Page'});
-
   final String title;
+
+  const Compteur({super.key, this.title = 'TP 2 : Compteur'});
 
   @override
   State<Compteur> createState() => _CompteurState();
 }
 
-// Classe qui gère l'état du widget
 class _CompteurState extends State<Compteur> {
   int _counter = 0;
 
-  // Incrémente le compteur et redessine l'écran grâce à setState
   void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
+    HapticFeedback.lightImpact();
+    setState(() => _counter++);
   }
 
-  // Méthode appelée à chaque fois que setState est exécuté
+  void _reinitialiser() {
+    setState(() => _counter = 0);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text('Vous avez incrémenté le compteur :'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            Text('fois'),
-          ],
-        ),
-      ),
+    return PageSoleilForet(
+      titre: widget.title,
+      afficherRetour: true,
+      largeurMaxContenu: 560,
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
-        child: Icon(Icons.add),
+        tooltip: 'Incrémenter',
+        child: const Icon(Icons.add_rounded, size: 28),
       ),
+      enfants: [
+        CarteStatique(
+          padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
+          child: Column(
+            children: [
+              Text(
+                'Vous avez incrémenté le compteur :',
+                textAlign: TextAlign.center,
+                style: AppTypography.corps.copyWith(color: AppColors.texteDoux),
+              ),
+              const SizedBox(height: 12),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0, 0.25),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+                ),
+                child: Text(
+                  '$_counter',
+                  key: ValueKey(_counter),
+                  style: AppTypography.affichage.copyWith(
+                    color: AppColors.foret,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'fois',
+                style: AppTypography.corps.copyWith(color: AppColors.texteDoux),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: _incrementCounter,
+                    icon: const Icon(Icons.add_rounded),
+                    label: const Text('Incrémenter'),
+                  ),
+                  const SizedBox(width: 12),
+                  OutlinedButton(
+                    onPressed: _reinitialiser,
+                    child: const Text('Zéro'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

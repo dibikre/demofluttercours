@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-// Titre regroupant des exemples d'un widget sans conteneur ni description
+import '../../theme/soleil_foret_theme.dart';
+
+/// Titre regroupant des exemples d'un widget, harmonisé avec « Soleil et forêt ».
 class SectionCard extends StatelessWidget {
   final String titre;
   final Widget child;
@@ -16,21 +18,28 @@ class SectionCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(titre, style: TextStyle(fontSize: 22, color: Colors.green)),
-        SizedBox(height: 12),
+        Text(
+          titre,
+          style: AppTypography.titreSection.copyWith(color: AppColors.foret),
+        ),
+        const SizedBox(height: AppSpacing.sousTitreSection),
         child,
-        SizedBox(height: 24),
+        const SizedBox(height: AppSpacing.entreSections),
       ],
     );
   }
 }
 
-// Un exemple : le widget avec sa légende en dessous
+/// Un exemple : le widget avec sa légende en dessous.
 class ExempleLegende extends StatelessWidget {
   final String legende;
   final Widget child;
 
-  const ExempleLegende({super.key, required this.legende, required this.child});
+  const ExempleLegende({
+    super.key,
+    required this.legende,
+    required this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +47,13 @@ class ExempleLegende extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         child,
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 130),
+          constraints: const BoxConstraints(maxWidth: 130),
           child: Text(
             legende,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, color: Colors.grey),
+            style: AppTypography.legende,
           ),
         ),
       ],
@@ -52,8 +61,7 @@ class ExempleLegende extends StatelessWidget {
   }
 }
 
-// Cellule d'une grille : zone de hauteur fixe pour le widget (centré),
-// puis le titre en dessous. Les titres restent ainsi alignés d'une cellule à l'autre.
+/// Cellule d'une grille : zone de hauteur fixe pour le widget (centré), puis le titre.
 class CelluleGrille extends StatelessWidget {
   final String titre;
   final String? sousTitre;
@@ -72,23 +80,26 @@ class CelluleGrille extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sous = sousTitre;
+    final String? sous = sousTitre;
     return SizedBox(
       width: largeur,
       child: Column(
         children: [
           SizedBox(height: hauteur, child: Center(child: child)),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
             titre,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Colors.green),
+            style: AppTypography.legende.copyWith(
+              color: AppColors.vert,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           if (sous != null)
             Text(
               sous,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: Colors.grey),
+              style: AppTypography.legende.copyWith(fontSize: 11),
             ),
         ],
       ),

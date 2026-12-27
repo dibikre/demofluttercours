@@ -1,82 +1,121 @@
 import 'package:flutter/material.dart';
+
+import '../../../../composants/entete_soleil.dart';
+import '../../../../theme/soleil_foret_theme.dart';
 import '../variables_chaines/onglet_executer.dart';
 
-// TP 4 : Boucles et instructions conditionnelles (Chapitre 4 : Langage Dart)
-// Chaque onglet indique le fichier console à exécuter
-class Boucles extends StatelessWidget {
+/// TP 4 : Boucles et instructions conditionnelles (Chapitre 4 : Langage Dart).
+class Boucles extends StatefulWidget {
   const Boucles({super.key});
 
+  @override
+  State<Boucles> createState() => _BouclesState();
+}
+
+class _BouclesState extends State<Boucles> {
   static const String _dossier = 'lib/pages/TPs/liste_tps/boucles/console';
 
-  static const List<({IconData icone, String onglet, String titre, String fichier})>
-      _sections = [
+  static const List<({String onglet, String titre, String fichier})> _sections =
+      [
     (
-      icone: Icons.repeat,
       onglet: 'for',
       titre: 'Boucle for',
       fichier: '$_dossier/boucle_for.dart',
     ),
     (
-      icone: Icons.playlist_play,
       onglet: 'for in',
       titre: 'Boucle for in',
       fichier: '$_dossier/boucle_for_in.dart',
     ),
     (
-      icone: Icons.functions,
       onglet: 'forEach',
       titre: 'Méthode forEach()',
       fichier: '$_dossier/boucle_foreach.dart',
     ),
     (
-      icone: Icons.loop,
       onglet: 'do-while',
       titre: 'Boucles while et do-while',
       fichier: '$_dossier/boucle_while.dart',
     ),
     (
-      icone: Icons.alt_route,
       onglet: 'if / else',
       titre: 'Instructions if ... else',
       fichier: '$_dossier/if_else.dart',
     ),
     (
-      icone: Icons.call_split,
       onglet: 'switch',
       titre: 'Instruction switch case',
       fichier: '$_dossier/switch_case.dart',
     ),
   ];
 
+  int _indexActif = 0;
+
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: _sections.length,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: Text('TP 4 : Boucles et conditions'),
-          backgroundColor: Colors.amberAccent,
-          bottom: TabBar(
-            isScrollable: true,
-            labelColor: Colors.green,
-            indicatorColor: Colors.green,
-            tabs: [
-              for (final s in _sections)
-                Tab(icon: Icon(s.icone), text: s.onglet),
-            ],
+    final section = _sections[_indexActif];
+    return PageSoleilForet(
+      titre: 'TP 4 : Boucles et conditions',
+      afficherRetour: true,
+      largeurMaxContenu: 720,
+      enfants: [
+        Container(
+          height: 44,
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: AppColors.vertClair,
+            borderRadius: BorderRadius.circular(AppRadii.champ),
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (int i = 0; i < _sections.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 2),
+                    child: GestureDetector(
+                      onTap: () => setState(() => _indexActif = i),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i == _indexActif
+                              ? AppColors.surface
+                              : Colors.transparent,
+                          borderRadius:
+                              BorderRadius.circular(AppRadii.pastille),
+                        ),
+                        child: Text(
+                          _sections[i].onglet,
+                          style: AppTypography.legende.copyWith(
+                            color: i == _indexActif
+                                ? AppColors.foret
+                                : AppColors.texteDoux,
+                            fontWeight: i == _indexActif
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
-        body: TabBarView(
-          children: [
-            for (final s in _sections)
-              OngletExecuter(
-                titre: s.titre,
-                fichier: s.fichier,
-              ),
-          ],
+        const SizedBox(height: 16),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: KeyedSubtree(
+            key: ValueKey(_indexActif),
+            child: OngletExecuter(
+              titre: section.titre,
+              fichier: section.fichier,
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

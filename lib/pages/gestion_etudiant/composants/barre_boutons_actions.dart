@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-// Barre réutilisable regroupant les 5 boutons d'action demandés
+import '../../../theme/soleil_foret_theme.dart';
+
+/// Barre réutilisable regroupant les 5 boutons CRUD alignés sur DESIGN.md §7.
 class BarreBoutonsActions extends StatelessWidget {
   final bool desactive;
   final VoidCallback surAjouter;
@@ -19,59 +21,40 @@ class BarreBoutonsActions extends StatelessWidget {
     required this.surEffacer,
   });
 
-  Widget _construireBouton({
-    required IconData icone,
-    required String libelle,
-    required Color couleurFond,
-    required VoidCallback action,
-  }) {
-    return ElevatedButton.icon(
-      onPressed: desactive ? null : action,
-      icon: Icon(icone, size: 18),
-      label: Text(libelle),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: couleurFond,
-        foregroundColor: Colors.white,
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 10,
       runSpacing: 10,
       children: [
-        _construireBouton(
-          icone: Icons.person_add,
-          libelle: 'Ajouter',
-          couleurFond: Colors.green,
-          action: surAjouter,
+        ElevatedButton.icon(
+          onPressed: desactive ? null : surAjouter,
+          icon: const Icon(Icons.person_add_rounded, size: 20),
+          label: const Text('Ajouter'),
         ),
-        _construireBouton(
-          icone: Icons.list_alt,
-          libelle: 'Afficher',
-          couleurFond: Colors.blue,
-          action: surAfficher,
+        OutlinedButton.icon(
+          onPressed: desactive ? null : surAfficher,
+          icon: const Icon(Icons.list_alt_rounded, size: 20),
+          label: const Text('Afficher'),
         ),
-        _construireBouton(
-          icone: Icons.edit,
-          libelle: 'Modifier',
-          couleurFond: Colors.orange,
-          action: surModifier,
+        OutlinedButton.icon(
+          onPressed: desactive ? null : surModifier,
+          icon: const Icon(Icons.edit_rounded, size: 20),
+          label: const Text('Modifier'),
         ),
-        _construireBouton(
-          icone: Icons.delete,
-          libelle: 'Supprimer',
-          couleurFond: Colors.red,
-          action: surSupprimer,
+        ElevatedButton.icon(
+          onPressed: desactive ? null : surSupprimer,
+          icon: const Icon(Icons.delete_rounded, size: 20),
+          label: const Text('Supprimer'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.erreur,
+            foregroundColor: AppColors.surface,
+          ),
         ),
-        _construireBouton(
-          icone: Icons.clear_all,
-          libelle: 'Effacer',
-          couleurFond: Colors.blueGrey,
-          action: surEffacer,
+        TextButton.icon(
+          onPressed: desactive ? null : surEffacer,
+          icon: const Icon(Icons.clear_all_rounded, size: 20),
+          label: const Text('Effacer'),
         ),
       ],
     );

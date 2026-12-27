@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../composants/entete_soleil.dart';
+import '../../../composants/ui_soleil_foret.dart';
+import '../../../theme/soleil_foret_theme.dart';
+import '../../menu.bottom.dart';
+import '../../menu.page.dart';
 import '../composants/barre_boutons_actions.dart';
 import '../composants/formulaire_etudiant.dart';
 import '../composants/liste_etudiants_vue.dart';
@@ -7,7 +13,7 @@ import '../controleurs/controleur_gestion_etudiant.dart';
 import '../modeles/etudiant.modele.dart';
 import '../services/service_etudiant.contrat.dart';
 
-// Vue CRUD dédiée à la gestion des étudiants via l'API REST
+/// Vue CRUD dédiée à la gestion des étudiants via l'API REST ou SOAP.
 class PageCrudEtudiant extends StatefulWidget {
   final String titrePage;
   final ServiceEtudiantContrat service;
@@ -66,6 +72,7 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
   }
 
   Future<void> _surAjouter() async {
+    HapticFeedback.lightImpact();
     final bool succes = await _controleur.ajouter(
       prenom: _champPrenom.text,
       nom: _champNom.text,
@@ -74,15 +81,20 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
       matiere: _champMatiere.text,
       texteNote: _champNote.text,
     );
-    if (succes) _viderChamps();
+    if (succes && mounted) {
+      _viderChamps();
+      afficherMessageTemporaire(context, _controleur.messageStatut);
+    }
   }
 
   Future<void> _surAfficher() async {
+    HapticFeedback.lightImpact();
     await _controleur.afficher(texteIdentifiant: _champId.text);
   }
 
   Future<void> _surModifier() async {
-    await _controleur.modifier(
+    HapticFeedback.lightImpact();
+    final bool succes = await _controleur.modifier(
       texteIdentifiant: _champId.text,
       prenom: _champPrenom.text,
       nom: _champNom.text,
@@ -91,13 +103,20 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
       matiere: _champMatiere.text,
       texteNote: _champNote.text,
     );
+    if (succes && mounted) {
+      afficherMessageTemporaire(context, _controleur.messageStatut);
+    }
   }
 
   Future<void> _surSupprimer() async {
+    HapticFeedback.lightImpact();
     final bool succes = await _controleur.supprimer(
       texteIdentifiant: _champId.text,
     );
-    if (succes) _viderChamps();
+    if (succes && mounted) {
+      _viderChamps();
+      afficherMessageTemporaire(context, _controleur.messageStatut);
+    }
   }
 
   void _surEffacer() {
@@ -126,22 +145,18 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
     final String message = _controleur.messageStatut;
     final bool estErreur = _controleur.estErreur;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(
-          widget.titrePage,
-          style: TextStyle(color: Colors.green),
-        ),
-        iconTheme: IconThemeData(color: Colors.green),
-        backgroundColor: Colors.amberAccent,
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(16),
+    return PageSoleilForet(
+      titre: widget.titrePage,
+      drawer: const MenuPage(routeActive: 'etudiants'),
+      navigationLaterale:
+          const BarreNavigationLaterale(routeActive: 'etudiants'),
+      enfants: [
+        CarteStatique(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const Text('Fiche étudiant', style: AppTypography.titreSection),
+              const SizedBox(height: 16),
               FormulaireEtudiant(
                 controleurUrl: _champUrl,
                 controleurId: _champId,
@@ -153,7 +168,7 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
                 controleurNote: _champNote,
                 surChangementUrl: _controleur.mettreAJourUrlBase,
               ),
-              SizedBox(height: 18),
+              const SizedBox(height: 20),
               BarreBoutonsActions(
                 desactive: estEnChargement,
                 surAjouter: _surAjouter,
@@ -162,41 +177,49 @@ class _PageCrudEtudiantState extends State<PageCrudEtudiant> {
                 surSupprimer: _surSupprimer,
                 surEffacer: _surEffacer,
               ),
-              SizedBox(height: 16),
-              if (estEnChargement)
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Center(
-                    child: CircularProgressIndicator(color: Colors.green),
-                  ),
-                ),
-              if (message.isNotEmpty)
+              if (message.isNotEmpty) ...[
+                const SizedBox(height: 16),
                 Container(
-                  padding: EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: estErreur ? Colors.red.shade50 : Colors.green.shade50,
+                    color: estErreur
+                        ? AppColors.erreur.withAlpha(18)
+                        : AppColors.vertClair,
+                    borderRadius: BorderRadius.circular(AppRadii.champ),
                     border: Border.all(
-                      color: estErreur ? Colors.red : Colors.green,
+                      color: estErreur
+                          ? AppColors.erreur.withAlpha(80)
+                          : AppColors.vert.withAlpha(60),
                     ),
-                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     message,
-                    style: TextStyle(
-                      color: estErreur ? Colors.red.shade900 : Colors.green.shade900,
+                    style: AppTypography.corps.copyWith(
                       fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: estErreur ? AppColors.erreur : AppColors.foret,
                     ),
                   ),
                 ),
-              SizedBox(height: 16),
-              ListeEtudiantsVue(
-                etudiants: _controleur.etudiants,
-                surSelectionEtudiant: _remplirDepuisEtudiant,
-              ),
+              ],
             ],
           ),
         ),
-      ),
+        const SizedBox(height: AppSpacing.entreSections),
+        if (estEnChargement)
+          const Column(
+            children: [
+              SqueletteBloc(hauteur: 88),
+              SizedBox(height: AppSpacing.entreCartes),
+              SqueletteBloc(hauteur: 88),
+            ],
+          )
+        else
+          ListeEtudiantsVue(
+            etudiants: _controleur.etudiants,
+            surSelectionEtudiant: _remplirDepuisEtudiant,
+          ),
+      ],
     );
   }
 }
