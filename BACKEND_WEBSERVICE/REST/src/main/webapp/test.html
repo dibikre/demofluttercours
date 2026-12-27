@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Test CRUD Student</title>
+</head>
+<body>
+
+<h1>Test CRUD - Student</h1>
+<p>Chaque opération s'ouvre dans un nouvel onglet.</p>
+
+<p>URL de base : <input type="text" id="base" size="60"></p>
+
+<hr>
+
+<h2>1. Ajouter (POST)</h2>
+<form id="fAdd">
+  Prénom : <input type="text" id="addPrenom" required>
+  Nom : <input type="text" id="addNom" required>
+  Date de naissance : <input type="date" id="addDate" required>
+  Enseignant : <input type="text" id="addEnseignant" required>
+  Matière : <input type="text" id="addMatiere" required>
+  Note : <input type="number" id="addNote" min="0" max="20" step="0.25" required>
+  <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<h2>2. Afficher tous (GET /all)</h2>
+<form id="fAll">
+  <button type="submit">Afficher tous</button>
+</form>
+
+<hr>
+
+<h2>3. Chercher par id (GET /{id})</h2>
+<form id="fGet">
+  Id : <input type="number" id="getId" required>
+  <button type="submit">Chercher</button>
+</form>
+
+<hr>
+
+<h2>4. Remplacer tout (PUT /{id})</h2>
+<form id="fPut">
+  Id : <input type="number" id="putId" required>
+  Prénom : <input type="text" id="putPrenom" required>
+  Nom : <input type="text" id="putNom" required>
+  Date de naissance : <input type="date" id="putDate" required>
+  Enseignant : <input type="text" id="putEnseignant" required>
+  Matière : <input type="text" id="putMatiere" required>
+  Note : <input type="number" id="putNote" min="0" max="20" step="0.25" required>
+  <button type="submit">Remplacer</button>
+</form>
+
+<hr>
+
+<h2>5. Modifier partiellement (PATCH /{id})</h2>
+<p>Remplir seulement les champs à changer.</p>
+<form id="fPatch">
+  Id : <input type="number" id="patchId" required>
+  Prénom : <input type="text" id="patchPrenom">
+  Nom : <input type="text" id="patchNom">
+  Date de naissance : <input type="date" id="patchDate">
+  Enseignant : <input type="text" id="patchEnseignant">
+  Matière : <input type="text" id="patchMatiere">
+  Note : <input type="number" id="patchNote" min="0" max="20" step="0.25">
+  <button type="submit">Modifier</button>
+</form>
+
+<hr>
+
+<h2>6. Supprimer (DELETE /{id})</h2>
+<form id="fDelete">
+  Id : <input type="number" id="delId" required>
+  <button type="submit">Supprimer</button>
+</form>
+
+<script>
+var base = document.getElementById('base');
+
+// URL du service REST (projet SDDI4). Modifiable dans le champ en haut de la page.
+base.value = 'http://localhost:8080/SDDI4/stdsoir';
+
+function echapper(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function page(titre, contenu) {
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + echapper(titre) +
+         '</title></head><body>' + contenu + '</body></html>';
+}
+
+function valeur(id) {
+  return document.getElementById(id).value;
+}
+
+// GET : l'URL du service s'ouvre directement dans un nouvel onglet.
+// POST / PUT / PATCH / DELETE : un navigateur ne sait pas envoyer ces requêtes
+// (avec un corps JSON) depuis la barre d'adresse. Le nouvel onglet affiche donc
+// la requête envoyée et la réponse du serveur.
+function lancer(methode, chemin, corps) {
+  var url = base.value + chemin;
+
+  if (methode === 'GET') {
+    window.open(url, '_blank');
+    return;
+  }
+
+  var onglet = window.open('', '_blank');
+  onglet.document.write(page('Chargement...', '<p>Chargement...</p>'));
+
+  var options = { method: methode, headers: {} };
+  if (corps) {
+    options.headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify(corps);
+  }
+
+  fetch(url, options).then(function (r) {
+    return r.text().then(function (texte) {
+      try { texte = JSON.stringify(JSON.parse(texte), null, 2); } catch (e) {}
+      var html = '<h2>' + methode + ' ' + echapper(url) + '</h2>';
+      if (corps) {
+        html += '<h3>Corps envoyé</h3><pre>' + echapper(JSON.stringify(corps, null, 2)) + '</pre>';
+      }
+      html += '<h3>Réponse : HTTP ' + r.status + '</h3><pre>' + echapper(texte || '(corps vide)') + '</pre>';
+      onglet.document.open();
+      onglet.document.write(page(methode + ' ' + chemin, html));
+      onglet.document.close();
+    });
+  }).catch(function (e) {
+    onglet.document.open();
+    onglet.document.write(page('Erreur', '<h2>Erreur</h2><pre>' + echapper(e) + '</pre>'));
+    onglet.document.close();
+  });
+}
+
+document.getElementById('fAdd').onsubmit = function (e) {
+  e.preventDefault();
+  lancer('POST', '', {
+    firstNameStudent: valeur('addPrenom'),
+    lastNameStudent: valeur('addNom'),
+    dateBirthStudent: valeur('addDate'),
+    enseignant: valeur('addEnseignant'),
+    matiere: valeur('addMatiere'),
+    note: Number(valeur('addNote'))
+  });
+};
+
+document.getElementById('fAll').onsubmit = function (e) {
+  e.preventDefault();
+  lancer('GET', '/all');
+};
+
+document.getElementById('fGet').onsubmit = function (e) {
+  e.preventDefault();
+  lancer('GET', '/' + valeur('getId'));
+};
+
+document.getElementById('fPut').onsubmit = function (e) {
+  e.preventDefault();
+  lancer('PUT', '/' + valeur('putId'), {
+    firstNameStudent: valeur('putPrenom'),
+    lastNameStudent: valeur('putNom'),
+    dateBirthStudent: valeur('putDate'),
+    enseignant: valeur('putEnseignant'),
+    matiere: valeur('putMatiere'),
+    note: Number(valeur('putNote'))
+  });
+};
+
+document.getElementById('fPatch').onsubmit = function (e) {
+  e.preventDefault();
+  var corps = {};
+  if (valeur('patchPrenom')) corps.firstNameStudent = valeur('patchPrenom');
+  if (valeur('patchNom')) corps.lastNameStudent = valeur('patchNom');
+  if (valeur('patchDate')) corps.dateBirthStudent = valeur('patchDate');
+  if (valeur('patchEnseignant')) corps.enseignant = valeur('patchEnseignant');
+  if (valeur('patchMatiere')) corps.matiere = valeur('patchMatiere');
+  if (valeur('patchNote') !== '') corps.note = Number(valeur('patchNote'));
+  lancer('PATCH', '/' + valeur('patchId'), corps);
+};
+
+document.getElementById('fDelete').onsubmit = function (e) {
+  e.preventDefault();
+  lancer('DELETE', '/' + valeur('delId'));
+};
+</script>
+
+</body>
+</html>

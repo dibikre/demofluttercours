@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'calculs.page.dart';
 import 'widgets/leswidgets.dart';
 import 'TPs/les_tps.page.dart';
+import 'gestion_etudiant/gestion_etudiant.page.dart';
+import 'meteo/meteo.page.dart';
 
 // Menu latéral gauche (Drawer)
 class MenuPage extends StatelessWidget {
@@ -47,6 +49,8 @@ class MenuPage extends StatelessWidget {
           _item(context, Icons.calculate, 'Calculatrice', Calculs()),
           _item(context, Icons.widgets, 'Les Widgets', LesWidgets()),
           _item(context, Icons.school, 'Les TPs', LesTPs()),
+          _item(context, Icons.people, 'Gestion étudiant', GestionEtudiantPage()),
+          _item(context, Icons.cloud, 'Météo', MeteoPage()),
           // Le bouton Accueil n'apparaît que si on n'est pas déjà sur l'accueil
           if (!surAccueil)
             ListTile(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'menu.page.dart';
 import 'menu.bottom.dart';
 
@@ -31,7 +32,7 @@ class Accueil extends StatelessWidget {
               ),
               SizedBox(height: 20),
               Text(
-                'Ouvrez le menu pour accéder à la calculatrice.',
+                'Utiliser le menu latteral gauche ou naviger en bas',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, color: Colors.blue),
               ),
