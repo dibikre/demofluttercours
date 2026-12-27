@@ -7,6 +7,7 @@ import 'bottom/liste.chapitre.dart';
 import 'bottom/monprofil.dart';
 import 'calculs.page.dart';
 import 'gestion_ecole/vues/menu_gestion_ecole.page.dart';
+import 'gestion_etudiant/gestion_etudiant.page.dart';
 import 'meteo/meteo.page.dart';
 import 'widgets/leswidgets.dart';
 
@@ -369,6 +370,16 @@ class BarreNavigationLaterale extends StatelessWidget {
                     context,
                     'etudiants',
                     const MenuGestionEcolePage(),
+                  ),
+                ),
+                _EntreeRail(
+                  icone: Icons.http_rounded,
+                  libelle: 'Tests REST et SOAP',
+                  actif: routeActive == 'tests_crud',
+                  onTap: () => _allerVers(
+                    context,
+                    'tests_crud',
+                    const GestionEtudiantPage(),
                   ),
                 ),
                 _EntreeRail(

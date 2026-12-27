@@ -43,7 +43,7 @@ class Accueil extends StatelessWidget {
       const _ModuleAccueil(
         icone: Icons.people_rounded,
         titre: 'Gestion étudiant',
-        sousTitre: 'École, rôles et tests REST/SOAP',
+        sousTitre: 'Administration, Enseignant et Étudiant',
         destination: MenuGestionEcolePage(),
       ),
       const _ModuleAccueil(

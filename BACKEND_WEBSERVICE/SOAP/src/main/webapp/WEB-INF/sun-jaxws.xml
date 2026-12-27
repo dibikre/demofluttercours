@@ -4,4 +4,8 @@
             implementation="demosoap.ws.ExempleJaxWs"
             name="Demo1WsSoap"
             url-pattern="/demoWsSoap" />
+    <endpoint
+            implementation="ecole.ws.EcoleSoapService"
+            name="EcoleWsSoap"
+            url-pattern="/ecoleWsSoap" />
 </endpoints>

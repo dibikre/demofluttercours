@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../composants/entete_soleil.dart';
 import '../../../composants/ui_soleil_foret.dart';
 import '../../../theme/soleil_foret_theme.dart';
-import '../../gestion_etudiant/gestion_etudiant.page.dart';
 import '../../menu.bottom.dart';
 import '../../menu.page.dart';
 import '../modeles/modeles_ecole.dart';
@@ -11,8 +10,8 @@ import '../services/service_auth_ecole.dart';
 import 'connexion_ecole.page.dart';
 import 'premier_admin.page.dart';
 
-/// Menu principal « Gestion étudiant » à 4 tuiles :
-/// Administration, Enseignant, Étudiant, et Tests REST et SOAP (ancien CRUD).
+/// Menu principal « Gestion d'école » à 3 tuiles : Administration, Enseignant et Étudiant.
+/// Les tests CRUD REST et SOAP du cours ont leur propre accès dans le menu latéral gauche.
 class MenuGestionEcolePage extends StatefulWidget {
   const MenuGestionEcolePage({super.key});
 
@@ -61,17 +60,10 @@ class _MenuGestionEcolePageState extends State<MenuGestionEcolePage> {
     );
   }
 
-  void _ouvrirAncienCrud() {
-    Navigator.push(
-      context,
-      routeSoleilForet(const GestionEtudiantPage()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final double largeur = MediaQuery.sizeOf(context).width;
-    final int colonnes = AppBreakpoints.colonnesTuiles(largeur);
+    final int colonnes = largeur >= AppBreakpoints.tablette ? 3 : 2;
 
     final List<({
       IconData icone,
@@ -97,12 +89,6 @@ class _MenuGestionEcolePageState extends State<MenuGestionEcolePage> {
         sousTitre: 'Notes, moyennes et classement',
         onTap: () => _ouvrirConnexion(RoleUtilisateur.etudiant),
       ),
-      (
-        icone: Icons.http_rounded,
-        titre: 'Tests REST et SOAP',
-        sousTitre: 'Ancien CRUD du cours',
-        onTap: _ouvrirAncienCrud,
-      ),
     ];
 
     return PageSoleilForet(
@@ -117,7 +103,7 @@ class _MenuGestionEcolePageState extends State<MenuGestionEcolePage> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Accédez à la gestion de l’école avec votre code ESTEM ou ouvrez les tests REST et SOAP du cours.',
+          'Connectez-vous à votre espace de gestion scolaire avec votre code personnel ESTEM.',
           style: AppTypography.corps.copyWith(color: AppColors.texteDoux),
         ),
         const SizedBox(height: AppSpacing.entreSections),

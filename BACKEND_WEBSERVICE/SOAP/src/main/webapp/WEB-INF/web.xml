@@ -16,4 +16,13 @@
         <servlet-name>Demo1WsSoap</servlet-name>
         <url-pattern>/demoWsSoap</url-pattern>
     </servlet-mapping>
+    <servlet>
+        <servlet-name>EcoleWsSoap</servlet-name>
+        <servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EcoleWsSoap</servlet-name>
+        <url-pattern>/ecoleWsSoap</url-pattern>
+    </servlet-mapping>
 </web-app>
