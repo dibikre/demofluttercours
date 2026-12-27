@@ -6,7 +6,7 @@ import 'TPs/les_tps.page.dart';
 import 'bottom/liste.chapitre.dart';
 import 'bottom/monprofil.dart';
 import 'calculs.page.dart';
-import 'gestion_etudiant/gestion_etudiant.page.dart';
+import 'gestion_ecole/vues/menu_gestion_ecole.page.dart';
 import 'meteo/meteo.page.dart';
 import 'widgets/leswidgets.dart';
 
@@ -368,7 +368,7 @@ class BarreNavigationLaterale extends StatelessWidget {
                   onTap: () => _allerVers(
                     context,
                     'etudiants',
-                    const GestionEtudiantPage(),
+                    const MenuGestionEcolePage(),
                   ),
                 ),
                 _EntreeRail(

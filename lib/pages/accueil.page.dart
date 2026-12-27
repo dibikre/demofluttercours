@@ -6,7 +6,7 @@ import '../theme/soleil_foret_theme.dart';
 import 'TPs/les_tps.page.dart';
 import 'bottom/liste.chapitre.dart';
 import 'calculs.page.dart';
-import 'gestion_etudiant/gestion_etudiant.page.dart';
+import 'gestion_ecole/vues/menu_gestion_ecole.page.dart';
 import 'menu.bottom.dart';
 import 'menu.page.dart';
 import 'meteo/meteo.page.dart';
@@ -43,8 +43,8 @@ class Accueil extends StatelessWidget {
       const _ModuleAccueil(
         icone: Icons.people_rounded,
         titre: 'Gestion étudiant',
-        sousTitre: 'Opérations CRUD REST',
-        destination: GestionEtudiantPage(),
+        sousTitre: 'École, rôles et tests REST/SOAP',
+        destination: MenuGestionEcolePage(),
       ),
       const _ModuleAccueil(
         icone: Icons.cloud_rounded,

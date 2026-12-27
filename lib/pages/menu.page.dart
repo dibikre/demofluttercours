@@ -4,7 +4,7 @@ import '../composants/ui_soleil_foret.dart';
 import '../theme/soleil_foret_theme.dart';
 import 'TPs/les_tps.page.dart';
 import 'calculs.page.dart';
-import 'gestion_etudiant/gestion_etudiant.page.dart';
+import 'gestion_ecole/vues/menu_gestion_ecole.page.dart';
 import 'meteo/meteo.page.dart';
 import 'widgets/leswidgets.dart';
 
@@ -118,7 +118,7 @@ class MenuPage extends StatelessWidget {
                   id: 'etudiants',
                   icone: Icons.people_rounded,
                   titre: 'Gestion étudiant',
-                  page: const GestionEtudiantPage(),
+                  page: const MenuGestionEcolePage(),
                 ),
                 _entree(
                   context,
