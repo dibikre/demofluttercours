@@ -53,51 +53,31 @@ class _MonProfilState extends State<MonProfil> {
         border: Border.all(color: AppColors.vert, width: 3),
         boxShadow: AppColors.ombreDouce,
       ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          ClipOval(
-            child: Image.asset(
-              'assets/images/photo.jpg',
-              width: 112,
-              height: 112,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(
-                width: 112,
-                height: 112,
-                color: AppColors.vertClair,
-                child: const Icon(
-                  Icons.person_rounded,
-                  size: 56,
-                  color: AppColors.vert,
-                ),
-              ),
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/photo.jpg',
+          width: 112,
+          height: 112,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => Container(
+            width: 112,
+            height: 112,
+            color: AppColors.vertClair,
+            child: const Icon(
+              Icons.person_rounded,
+              size: 56,
+              color: AppColors.vert,
             ),
           ),
-          Positioned(
-            right: 2,
-            bottom: 2,
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.vert, width: 2),
-              ),
-              child: const Icon(
-                Icons.school_rounded,
-                color: AppColors.vert,
-                size: 16,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
 
     return PageSoleilForet(
       titre: 'Mon profil',
       afficherSoleil: false,
+      titreCentreEnHaut: true,
+      afficherRetour: true,
       elementChevauchant: avatar,
       hauteurChevauchement: 60,
       largeurMaxContenu: 560,
@@ -130,7 +110,7 @@ class _MonProfilState extends State<MonProfil> {
                 titre: 'Filière',
                 valeur: _filiere,
               ),
-              Divider(indent: 72, endIndent: 16),
+              Divider(indent: 52, endIndent: 16),
               _LigneInfoProfil(
                 icone: Icons.groups_rounded,
                 titre: 'Classe',
@@ -150,7 +130,7 @@ class _MonProfilState extends State<MonProfil> {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              const PastilleIcone(icone: Icons.code_rounded),
+              const Icon(Icons.code_rounded, color: AppColors.vert, size: 24),
               const SizedBox(width: AppSpacing.entreIconeEtTexte),
               Expanded(
                 child: Column(
@@ -201,7 +181,7 @@ class _LigneInfoProfil extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
-          PastilleIcone(icone: icone),
+          Icon(icone, color: AppColors.vert, size: 24),
           const SizedBox(width: AppSpacing.entreIconeEtTexte),
           Expanded(
             child: Column(

@@ -17,7 +17,7 @@ C’est le seul décor. Tout le reste est calme et lisible.
 |---|---|---|
 | Forêt | #0F3D2E | En-têtes, messages, icônes actives |
 | Vert | #176B45 | Boutons, liens, icônes, champ actif |
-| Vert clair | #E2F3E7 | Pastilles, élément sélectionné |
+| Vert clair | #E2F3E7 | Élément sélectionné, badges, onglets |
 | Soleil | #FFC83D | Soleil, indicateur de navigation, accents |
 | Fond | #F4F7F3 | Fond des pages |
 | Surface | #FFFFFF | Cartes, champs, menus |
@@ -55,10 +55,11 @@ Titres alignés à gauche, sans libellés en majuscules.
 | Intérieur d’une carte | 16 |
 | Entre icône et texte | 12 |
 
-- Arrondis : pastille 12, champ et bouton 16, carte 24, menus 28, bas de l’en-tête 32.
+- Arrondis : badge 12, champ et bouton 16, carte 24, menus 28, bas de l’en-tête 32.
 - Ombre douce : Forêt à 8 %, flou 24, décalée de 8 vers le bas. Seulement pour ce qui est cliquable ou flottant.
 - Carte non cliquable : bordure Contour de 1, sans ombre.
-- Icônes : Material arrondies, taille 24. Jamais d’emoji.
+- Icônes : Material arrondies, taille 24 (32 dans une tuile). Jamais d’emoji.
+- **Aucun fond décoratif derrière une icône** : ni pastille, ni carré, ni cercle. L’icône est posée directement sur la carte, le menu ou la barre, en Vert (blanc dans l’en-tête). Seul le bouton flottant garde son fond.
 
 ## 5. Positions
 
@@ -84,7 +85,7 @@ Titres alignés à gauche, sans libellés en majuscules.
 - Trois destinations : Accueil, Cours, Profil.
 - Fond Surface, arrondi 28, ombre douce.
 - Icône au-dessus, libellé en Légende en dessous.
-- Actif : pastille Soleil de 64 × 32 derrière l’icône, icône et libellé en Forêt.
+- Actif : icône et libellé en Forêt, avec un trait Soleil arrondi de 20 × 3 sous le libellé.
 - Inactif : Texte doux.
 - Profil : photo ronde de 28, avec anneau Vert de 2 si actif.
 
@@ -92,7 +93,7 @@ Titres alignés à gauche, sans libellés en majuscules.
 
 - Largeur : 80 % de l’écran, 304 au plus. Coins droits de 28.
 - En-tête de 180 en dégradé forêt : photo de 64, nom en Titre de section, classe en Légende, en blanc.
-- Entrée : hauteur 56, marge latérale 12, arrondi 16, icône dans une pastille de 40, texte en Corps.
+- Entrée : hauteur 56, marge latérale 12, arrondi 16, icône de 24 sans fond, texte en Corps.
 - Entrée active : fond Vert clair, texte Forêt.
 - Une nouvelle entrée s’ajoute à la fin de la liste.
 - Le reste de l’écran est assombri avec Forêt à 40 %.
@@ -112,9 +113,9 @@ Titres alignés à gauche, sans libellés en majuscules.
 | Bouton de suppression | Fond Erreur, texte blanc | Hauteur 52 |
 | Champ de saisie | Fond Surface, contour ; contour Vert de 2 si actif | Hauteur 56 |
 | Carte | Fond Surface, arrondi 24 | Marge intérieure 16 |
-| Ligne de liste | Carte : pastille, titre, légende, chevron | Hauteur 72 au moins |
-| Tuile | Carte : pastille en haut, titre en bas | Hauteur 120 |
-| Pastille d’icône | Fond Vert clair, icône Vert | 44 × 44 |
+| Ligne de liste | Carte : icône, titre, légende, chevron | Hauteur 72 au moins |
+| Tuile | Carte : icône en haut, titre en bas, alignés à gauche | Hauteur 120 au moins |
+| Icône de liste ou de tuile | Vert, sans fond | 24 en liste, 32 en tuile |
 | Badge | Fond Vert clair, texte Forêt | Hauteur 28 |
 | Case à cocher | Vert si cochée, arrondi 6 | 24 × 24 |
 | Barre de progression | Fond Vert clair, remplissage Vert | Hauteur 8 |
@@ -126,7 +127,7 @@ Titres alignés à gauche, sans libellés en majuscules.
 |---|---|
 | Accueil | Message de bienvenue, puis tuiles sur 2 colonnes |
 | Liste | Carte de résumé facultative, puis lignes de liste |
-| Profil | Sans soleil, titre en haut, photo de 112 centrée à cheval sur le bas de l’en-tête, puis sections |
+| Profil | Sans soleil, titre centré sur la ligne du bouton retour, photo de 112 centrée à cheval sur le bas de l’en-tête, puis sections |
 | Formulaire | Champs empilés espacés de 16, bouton principal en bas |
 | Tableau de bord | Grande carte en dégradé avec valeur en Affichage, puis petites tuiles |
 | Outil | Résultat en haut en Affichage, touches de 64 espacées de 12 en bas |

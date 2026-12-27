@@ -13,6 +13,7 @@ class PageSoleilForet extends StatelessWidget {
   final List<Widget> actions;
   final bool afficherRetour;
   final bool afficherSoleil;
+  final bool titreCentreEnHaut;
   final Widget? elementChevauchant;
   final double hauteurChevauchement;
   final Widget? navigationLaterale;
@@ -29,6 +30,7 @@ class PageSoleilForet extends StatelessWidget {
     this.actions = const [],
     this.afficherRetour = false,
     this.afficherSoleil = true,
+    this.titreCentreEnHaut = false,
     this.elementChevauchant,
     this.hauteurChevauchement = 0,
     this.navigationLaterale,
@@ -56,6 +58,7 @@ class PageSoleilForet extends StatelessWidget {
             titre: titre,
             topPadding: MediaQuery.paddingOf(context).top,
             afficherSoleil: afficherSoleil,
+            titreCentreEnHaut: titreCentreEnHaut,
             afficherRetour: afficherRetour,
             aDrawer: drawer != null && !estDesktop,
             actions: actions.take(2).toList(),
@@ -111,6 +114,7 @@ class _EnteteSoleilDelegate extends SliverPersistentHeaderDelegate {
   final String titre;
   final double topPadding;
   final bool afficherSoleil;
+  final bool titreCentreEnHaut;
   final bool afficherRetour;
   final bool aDrawer;
   final List<Widget> actions;
@@ -124,6 +128,7 @@ class _EnteteSoleilDelegate extends SliverPersistentHeaderDelegate {
     required this.titre,
     required this.topPadding,
     required this.afficherSoleil,
+    this.titreCentreEnHaut = false,
     required this.afficherRetour,
     required this.aDrawer,
     required this.actions,
@@ -142,6 +147,7 @@ class _EnteteSoleilDelegate extends SliverPersistentHeaderDelegate {
     return oldDelegate.titre != titre ||
         oldDelegate.topPadding != topPadding ||
         oldDelegate.afficherSoleil != afficherSoleil ||
+        oldDelegate.titreCentreEnHaut != titreCentreEnHaut ||
         oldDelegate.afficherRetour != afficherRetour ||
         oldDelegate.aDrawer != aDrawer ||
         oldDelegate.actions.length != actions.length;
@@ -231,20 +237,41 @@ class _EnteteSoleilDelegate extends SliverPersistentHeaderDelegate {
                 ),
               ),
 
-              // Titre en bas à gauche, blanc, 2 lignes max
-              Positioned(
-                left: gaucheTitre,
-                right: afficherSoleil ? 120 * (1 - t * 0.5) : 20,
-                bottom: 18 - (2 * t),
-                child: Text(
-                  titre,
-                  maxLines: t > 0.6 ? 1 : 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.titrePage.copyWith(
-                    fontSize: tailleTitre,
+              // Titre : centré sur la ligne du bouton retour (ex. Profil)
+              // ou en bas à gauche, blanc, 2 lignes max
+              if (titreCentreEnHaut)
+                Positioned(
+                  top: topPadding + 8,
+                  left: 64,
+                  right: 64,
+                  height: 48,
+                  child: Center(
+                    child: Text(
+                      titre,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.titreSection.copyWith(
+                        color: AppColors.surface,
+                        fontSize: 22,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                Positioned(
+                  left: gaucheTitre,
+                  right: afficherSoleil ? 120 * (1 - t * 0.5) : 20,
+                  bottom: 18 - (2 * t),
+                  child: Text(
+                    titre,
+                    maxLines: t > 0.6 ? 1 : 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.titrePage.copyWith(
+                      fontSize: tailleTitre,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

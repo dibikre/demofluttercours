@@ -98,21 +98,11 @@ class _DestinationBas extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.champ),
         child: SizedBox(
           width: 84,
-          height: 60,
+          height: 72,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                width: 64,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: actif ? AppColors.soleil : Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(icone, size: 24, color: couleur),
-              ),
+              Icon(icone, size: 24, color: couleur),
               const SizedBox(height: 4),
               Text(
                 libelle,
@@ -121,6 +111,17 @@ class _DestinationBas extends StatelessWidget {
                 style: AppTypography.legende.copyWith(
                   color: couleur,
                   fontWeight: actif ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 4),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: actif ? 20 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: actif ? AppColors.soleil : Colors.transparent,
+                  borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ],
@@ -152,35 +153,30 @@ class _DestinationProfilBas extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.champ),
         child: SizedBox(
           width: 84,
-          height: 60,
+          height: 72,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(
-                height: 32,
-                child: Center(
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: actif ? AppColors.vert : Colors.transparent,
-                        width: 2,
-                      ),
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        'assets/images/photo.jpg',
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => const ColoredBox(
-                          color: AppColors.vertClair,
-                          child: Icon(
-                            Icons.person_rounded,
-                            size: 16,
-                            color: AppColors.vert,
-                          ),
-                        ),
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: actif ? AppColors.vert : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/photo.jpg',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const ColoredBox(
+                      color: AppColors.vertClair,
+                      child: Icon(
+                        Icons.person_rounded,
+                        size: 16,
+                        color: AppColors.vert,
                       ),
                     ),
                   ),
@@ -194,6 +190,17 @@ class _DestinationProfilBas extends StatelessWidget {
                 style: AppTypography.legende.copyWith(
                   color: couleur,
                   fontWeight: actif ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 4),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: actif ? 20 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: actif ? AppColors.soleil : Colors.transparent,
+                  borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ],
@@ -412,11 +419,10 @@ class _EntreeRail extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(
                 children: [
-                  PastilleIcone(
-                    icone: icone,
-                    taille: 36,
-                    couleurFond: actif ? AppColors.soleil : AppColors.vertClair,
-                    couleurIcone: actif ? AppColors.foret : AppColors.vert,
+                  Icon(
+                    icone,
+                    size: 24,
+                    color: actif ? AppColors.foret : AppColors.vert,
                   ),
                   const SizedBox(width: 12),
                   Expanded(

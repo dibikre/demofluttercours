@@ -169,7 +169,11 @@ class MenuPage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  PastilleIcone(icone: icone, taille: 40),
+                  Icon(
+                    icone,
+                    size: 24,
+                    color: actif ? AppColors.foret : AppColors.vert,
+                  ),
                   const SizedBox(width: AppSpacing.entreIconeEtTexte),
                   Expanded(
                     child: Text(
@@ -207,7 +211,7 @@ class MenuPage extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  PastilleIcone(icone: Icons.home_rounded, taille: 40),
+                  Icon(Icons.home_rounded, size: 24, color: AppColors.vert),
                   SizedBox(width: AppSpacing.entreIconeEtTexte),
                   Expanded(
                     child: Text('Accueil', style: AppTypography.corps),

@@ -173,35 +173,6 @@ class CarteStatique extends StatelessWidget {
   }
 }
 
-/// Pastille d'icône carrée arrondie (44 × 44, Vert clair, icône Vert).
-class PastilleIcone extends StatelessWidget {
-  final IconData icone;
-  final double taille;
-  final Color couleurFond;
-  final Color couleurIcone;
-
-  const PastilleIcone({
-    super.key,
-    required this.icone,
-    this.taille = 44,
-    this.couleurFond = AppColors.vertClair,
-    this.couleurIcone = AppColors.vert,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: taille,
-      height: taille,
-      decoration: BoxDecoration(
-        color: couleurFond,
-        borderRadius: BorderRadius.circular(AppRadii.pastille),
-      ),
-      child: Icon(icone, color: couleurIcone, size: 24),
-    );
-  }
-}
-
 /// Ligne de liste cliquable (hauteur minimale 72 dp).
 class LigneListe extends StatelessWidget {
   final IconData icone;
@@ -228,7 +199,7 @@ class LigneListe extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: [
-            PastilleIcone(icone: icone),
+            Icon(icone, color: AppColors.vert, size: 24),
             const SizedBox(width: AppSpacing.entreIconeEtTexte),
             Expanded(
               child: Column(
@@ -262,7 +233,7 @@ class LigneListe extends StatelessWidget {
   }
 }
 
-/// Tuile d'accueil : pastille en haut, titre et légende courte en bas (hauteur min 120).
+/// Tuile d'accueil : icône en haut (32, Vert, sans fond), titre et légende courte en bas (hauteur min 120).
 class TuileModule extends StatelessWidget {
   final IconData icone;
   final String titre;
@@ -282,12 +253,12 @@ class TuileModule extends StatelessWidget {
     return CarteInteractive(
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 96),
+        constraints: const BoxConstraints(minHeight: 88),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            PastilleIcone(icone: icone),
+            Icon(icone, color: AppColors.vert, size: 32),
             const SizedBox(height: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

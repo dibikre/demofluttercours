@@ -76,8 +76,8 @@ class _MeteoPageState extends State<MeteoPage> {
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          PastilleIcone(icone: icone, taille: 40),
-          const SizedBox(width: 12),
+          Icon(icone, color: AppColors.vert, size: 24),
+          const SizedBox(width: AppSpacing.entreIconeEtTexte),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
