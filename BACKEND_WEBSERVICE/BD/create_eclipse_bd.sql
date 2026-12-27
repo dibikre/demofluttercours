@@ -5,7 +5,7 @@
 --
 -- URL JDBC utilisée par les deux backends :
 --   jdbc:mysql://localhost:3400/eclipse_bd?useUnicode=true&serverTimezone=UTC
--- (Remplacer le port 3400 par 3306 si MySQL utilise le port par défaut.)
+-- (le port 3400 par défaut pour eviter tout conflit.)
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS `eclipse_bd`
